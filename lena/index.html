@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<!-- 1.0 meta -->
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+	<meta name="description" content="Animated 404 Error Page">
+	<meta name="author" content="rakesh535">
+	<meta name="keywords" content="404, css3, html5, animated, animated bubble, template">
+	<!-- 2.0 title -->
+	<title>𝓛é𝓷𝓪</title>
+	<!-- 3.0 CSS IMPORT -->
+	<!-- CSS IMPORT FOR PLUGIN -->
+	<link href="assets/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="assets/js/wow/css/libs/animate.css" rel="stylesheet">
+	<link href="assets/js/wordsrotator/jquery.wordrotator.min.css" rel="stylesheet">
+	<!-- CSS IMPORT FOR FONT -->
+	<link href='https://fonts.googleapis.com/css?family=Oswald:400,300' rel='stylesheet' type='text/css'>
+	<link href='https://fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'>
+	<link href='assets/fonts/font-awesome/css/font-awesome.min.css' rel='stylesheet' type='text/css'>
+	<!-- CSS IMPORT FOR MAIN STYLE -->
+	<link href="assets/css/style.css" rel="stylesheet">
+	<!-- support HTML5 elements and media queries for IE9 -->
+	<!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+	<!-- 4.0 FAVICON -->
+	<link rel="shortcut icon" href="assets/img/favicon.png">
+	<style>
+	.enter-link {
+		display: inline-block;
+		margin-top: 25px;
+		padding: 12px 28px;
+		font-size: 18px;
+		color: #fff;
+		border: 1px solid rgba(255,255,255,0.5);
+		text-decoration: none;
+		transition: 0.3s ease;
+	}
+
+	.enter-link:hover {
+		background: rgba(255,255,255,0.12);
+		color: #fff;
+		text-decoration: none;
+	}
+
+	.fade-out-intro {
+		opacity: 0;
+		transition: opacity 0.8s ease;
+	}
+</style>
+</head>
+
+<body>
+	<!-- 6.0 wrapper -->
+	<div class="wrapper" id="wrapper-large">
+		<div class="container-fluid">
+			<div class="row">
+				<div class="col-sm-12 text-center">
+					<!-- 6.1 SPIRIT BUBBLES CANVAS -->
+					<canvas class="spirit-bubbles" id="canvas"></canvas>
+					<!-- end SPIRIT BUBBLES CANVAS -->
+
+					<!-- 6.3 ERROR CODE -->
+					<h1 class="wow flipInY" data-wow-delay="1.5s">𝓛é𝓷𝓪</h1>
+					<!-- ERROR TEXT, Change error text according to your requirement -->
+					<h2 id="sub-title"></h2>
+					<a href="#" id="open-main-site" class="enter-link">Entrer</a>
+					<!-- ROTATING TEXT -->
+					<!-- END ERROR CODE -->
+
+	<!-- end wrapper -->
+		</div>
+			</div>
+		</div>
+	</div>
+
+	<div id="main-site-frame-wrapper" style="display:none; position:fixed; inset:0; z-index:9999; background:#000;">
+	<iframe 
+		id="main-site-frame"
+		src="../lenana/index.html"
+		style="width:100%; height:100%; border:none;">
+	</iframe>
+</div>
+	<!-- 7.0 javascript import -->
+	<!-- jquery -->
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+	<!-- bootstrap -->
+	<script src="assets/bootstrap/js/bootstrap.min.js"></script>
+	<!-- wow -->
+	<script src="assets/js/wow/dist/wow.min.js"></script>
+	<!-- wordsrotator -->
+	<script src="assets/js/wordsrotator/jquery.wordrotator.min.js"></script>
+	<!-- main js -->
+	<script src="assets/js/main.js"></script>
+	<script>
+	document.getElementById('open-main-site').addEventListener('click', function(e) {
+		e.preventDefault();
+
+		const wrapper = document.getElementById('wrapper-large');
+		const frameWrapper = document.getElementById('main-site-frame-wrapper');
+
+		wrapper.classList.add('fade-out-intro');
+
+		setTimeout(function() {
+			wrapper.style.display = 'none';
+			frameWrapper.style.display = 'block';
+		}, 800);
+	});
+</script>
+</body>
+
+</html>
